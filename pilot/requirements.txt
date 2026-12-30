@@ -1,0 +1,13 @@
+astropy==8.0.3
+hypothesis==6.179.0
+MetPy==1.7.1
+numpy==2.6.0
+pandas==3.1.2
+Pint==0.26.2
+pvlib==0.16.2
+pytest==9.2.0
+pytest-mock==3.17.0
+requests-mock==1.12.1
+scipy==1.18.1
+statsmodels==0.15.0
+xarray==2026.12.0

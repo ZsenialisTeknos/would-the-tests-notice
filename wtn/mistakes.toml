@@ -1,0 +1,105 @@
+# The collection of mistakes. Text only: how each one is planted is in planting.py.
+# family: the kind of mistake.  title: what goes wrong.  seen: what a reader of the results would see.
+# check: a check that would notice it, whatever the exact numbers are.
+
+[missing-as-zero]
+family = "missing values"
+title = "Missing values count as zero"
+seen = "Averages and totals move towards zero wherever data are missing."
+check = "Removing the missing values first must not change the result."
+
+[wrong-axis]
+family = "axes and shapes"
+title = "The calculation runs along the wrong axis"
+seen = "Values are averaged over places instead of over time, or the other way round."
+check = "Use a table with different numbers of rows and columns and compare one row by hand."
+
+[sample-or-population]
+family = "statistics"
+title = "Divides by n instead of n - 1, or the other way round"
+seen = "Spread and error bars are slightly wrong, most of all in small samples."
+check = "Compare with a small sample of three values worked out by hand."
+
+[root-lost]
+family = "statistics"
+title = "The square root is missing"
+seen = "A variance is reported where a standard deviation is meant."
+check = "Multiplying all data by 10 must multiply a standard deviation by 10, not by 100."
+
+[sign-cancels]
+family = "statistics"
+title = "The absolute value is missing"
+seen = "Deviations above and below cancel out, so errors look too small."
+check = "Data that lie evenly above and below the reference must not give zero."
+
+[factor-of-two]
+family = "statistics"
+title = "A factor of two is lost"
+seen = "For example a one-sided result is reported as a two-sided one."
+check = "Compare one value with a published table."
+
+[mean-or-median]
+family = "statistics"
+title = "Mean and median are mixed up"
+seen = "Results look normal until the data contain an outlier."
+check = "Add one extreme value and check how strongly the result reacts."
+
+[weights-ignored]
+family = "statistics"
+title = "The weights are ignored"
+seen = "Every measurement counts the same, however uncertain it is."
+check = "Giving one value a very large weight must pull the result to that value."
+
+[degrees-as-radians]
+family = "units and scales"
+title = "An angle is not converted between degrees and radians"
+seen = "Angles, and everything computed from them, are wrong."
+check = "Test an angle with a known answer, such as 90 degrees."
+
+[scale-factor-lost]
+family = "units and scales"
+title = "A conversion factor is missing"
+seen = "Results are off by a fixed factor such as 60, 100 or 1000."
+check = "Test one value with a known answer in the right unit."
+
+[kelvin-offset]
+family = "units and scales"
+title = "The offset between Celsius and Kelvin is rounded to 273"
+seen = "Temperatures are off by 0.15 degrees."
+check = "0 degrees Celsius must give exactly 273.15 K."
+
+[log-base]
+family = "units and scales"
+title = "The logarithm has the wrong base"
+seen = "Results are off by a factor of about 2.3."
+check = "Test one value with a known answer, such as 100."
+
+[square-as-double]
+family = "units and scales"
+title = "A value is doubled instead of squared"
+seen = "Results are right for the value 2 and wrong for all others."
+check = "Never test a square with the value 2 only."
+
+[limit-ignored]
+family = "units and scales"
+title = "A physical limit is not applied"
+seen = "Impossible values appear, for example a negative amount of light."
+check = "Test a value outside the allowed range."
+
+[off-by-one]
+family = "time steps and indexing"
+title = "The first or last step is left out or shifted"
+seen = "One time step or element is missing or counted in the wrong place."
+check = "Use a very short series and compare every step by hand."
+
+[precision-lost]
+family = "numerical precision"
+title = "A formula made for tiny values is replaced by the plain one"
+seen = "Results for very small values lose digits or become zero."
+check = "Test a very small value such as 1e-12."
+
+[seed-ignored]
+family = "random numbers"
+title = "The seed of the random numbers is ignored"
+seen = "Every run gives a slightly different result, so nobody can repeat it."
+check = "Two runs with the same seed must give the same result."

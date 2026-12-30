@@ -1,0 +1,85 @@
+# Written before the first run and not changed afterwards.
+#
+# How the functions were chosen: in each of five open research packages, every public
+# function with a docstring and at most 40 lines of code was searched for places where a
+# mistake from the collection fits. Functions with fewer than 5 places or fewer than 3 kinds
+# of mistake were left out. The rest were ranked by the number of kinds, then by the number
+# of places, and the first two were taken. metpy.cbook.example_data was skipped, because it
+# only makes example data.
+#
+# mistakes_per_function are picked by a fixed random rule (see pick() in wtn/planting.py).
+# tests: every test file of the package that uses the function (files that only contain the
+# word, such as the window type "bartlett", are left out).
+# samples: ordinary calls, used only to see whether an unnoticed mistake changes a result.
+
+mistakes_per_function = 5
+
+[[function]]
+package = "astropy 8.0.3"
+module = "astropy.units.equivalencies"
+name = "thermodynamic_temperature"
+tests = ["{site}/astropy/units/tests/test_equivalencies.py"]
+samples = ["(1 * __import__('astropy.units', fromlist=['u']).Jy / __import__('astropy.units', fromlist=['u']).sr).to(__import__('astropy.units', fromlist=['u']).K, f(143 * __import__('astropy.units', fromlist=['u']).GHz, 2.7255 * __import__('astropy.units', fromlist=['u']).K))"]
+
+[[function]]
+package = "astropy 8.0.3"
+module = "astropy.stats.jackknife"
+name = "jackknife_stats"
+tests = ["{site}/astropy/stats/tests/test_jackknife.py"]
+samples = ["f(np.array([1.2, 3.4, 2.2, 5.9, 4.1]), np.mean, 0.95)", "f(np.array([1.2, 3.4, 2.2, 5.9, 4.1]), np.var, 0.90)"]
+
+[[function]]
+package = "MetPy 1.7.1"
+module = "metpy.calc.kinematics"
+name = "frontogenesis"
+tests = ["{metpy}/tests/calc/test_kinematics.py"]
+samples = ["f(__import__('metpy.units', fromlist=['units']).units.Quantity(np.add.outer(np.arange(6.) ** 1.5, np.arange(7.) ** 2) + 290, 'K'), __import__('metpy.units', fromlist=['units']).units.Quantity(np.add.outer(np.arange(6.) ** 2, np.arange(7.)), 'm/s'), __import__('metpy.units', fromlist=['units']).units.Quantity(np.add.outer(np.arange(6.), np.arange(7.) ** 1.5), 'm/s'), dx=__import__('metpy.units', fromlist=['units']).units.Quantity(1000., 'm'), dy=__import__('metpy.units', fromlist=['units']).units.Quantity(2000., 'm'), x_dim=-1, y_dim=-2)"]
+
+[[function]]
+package = "MetPy 1.7.1"
+module = "metpy.calc.turbulence"
+name = "tke"
+tests = ["{metpy}/tests/calc/test_turbulence.py", "{metpy}/tests/test_packaging.py"]
+samples = ["f(np.array([1., 2.5, 0.7, 3.]), np.array([0.2, 0.9, 1.4, 0.1]), np.array([0.05, -0.1, 0.2, 0.3]))"]
+
+[[function]]
+package = "pvlib 0.16.2"
+module = "pvlib.shading"
+name = "masking_angle_passias"
+tests = ["{pvlib}/tests/test_shading.py"]
+samples = ["f(np.array([10., 30., 60.]), 0.4)"]
+
+[[function]]
+package = "pvlib 0.16.2"
+module = "pvlib.atmosphere"
+name = "gueymard94_pw"
+tests = ["{pvlib}/tests/test_atmosphere.py"]
+samples = ["f(np.array([-20., 5., 30.]), np.array([1., 50., 90.]))"]
+
+[[function]]
+package = "SciPy 1.18.1"
+module = "scipy.stats._morestats"
+name = "bartlett"
+tests = ["{site}/scipy/stats/tests/test_morestats.py", "{site}/scipy/stats/tests/test_axis_nan_policy.py", "{site}/scipy/stats/tests/test_device_dtype.py", "{site}/scipy/stats/tests/test_marray.py"]
+samples = ["f(np.array([8.9, 9.1, 9.3, 8.7]), np.array([8.8, 9.9, 9.0, 9.6, 8.1]))", "f(np.arange(12.).reshape(4, 3) ** 1.3, np.arange(15.).reshape(5, 3) ** 1.1)"]
+
+[[function]]
+package = "SciPy 1.18.1"
+module = "scipy.signal._filter_design"
+name = "cheb2ord"
+tests = ["{site}/scipy/signal/tests/test_filter_design.py"]
+samples = ["f([0.1, 0.6], [0.2, 0.5], 3, 60)", "f(20., 100., 1, 40, True)"]
+
+[[function]]
+package = "statsmodels 0.15.0"
+module = "statsmodels.stats.nonparametric"
+name = "rank_compare_2ordinal"
+tests = ["{site}/statsmodels/stats/tests/test_nonparametric.py"]
+samples = ["(lambda r: (r.prob1, r.var, r.pvalue, r.df))(f(np.array([4, 7, 9, 3]), np.array([8, 6, 5, 2])))"]
+
+[[function]]
+package = "statsmodels 0.15.0"
+module = "statsmodels.tools.sequences"
+name = "discrepancy"
+tests = ["{site}/statsmodels/tools/tests/test_sequences.py"]
+samples = ["f(np.array([[0.1, 0.2], [0.7, 0.5], [0.4, 0.9]]))"]

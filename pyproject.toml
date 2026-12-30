@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "would-the-tests-notice"
+version = "0.0.1"
+description = "Plants realistic scientific mistakes in research code and shows which ones the tests miss."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["pytest>=8", "numpy"]
+
+[project.scripts]
+wtn = "wtn.__main__:main"
+
+[tool.setuptools]
+packages = ["wtn"]
+
+[tool.setuptools.package-data]
+wtn = ["mistakes.toml"]
