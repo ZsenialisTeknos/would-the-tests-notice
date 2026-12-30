@@ -55,7 +55,7 @@ The tool never says that the code is correct.
 
 I ran the tool on ten functions from five open research packages: astropy, MetPy, pvlib, SciPy and statsmodels. Each function got five mistakes. The functions and the mistakes were fixed by the rules in [pilot/plan.toml](pilot/plan.toml) before the first run.
 
-Two AI models also wrote tests for the same functions. They could read the code of the functions, but they did not see this tool, the mistakes or the packages' own tests.
+Two AI models also wrote tests for the same functions. They could read the code of the functions, but they did not see this tool, the mistakes or the packages' own tests. Both got the same short instruction: write a normal set of tests for a pull request, not an exhaustive one, in about five minutes for all ten functions.
 
 | Tests | Tests that call the functions | Mistakes noticed | Missed, and an ordinary call gives a different result |
 |---|---|---|---|
